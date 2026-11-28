@@ -2,6 +2,31 @@
 @plugin '@tailwindcss/typography';
 
 /*
+ * Metric-matched fallbacks: until IBM Plex has loaded, text renders in a local
+ * font scaled to take up the same space, so swapping in Plex doesn't shift the
+ * layout. Overrides computed with Capsize (@capsizecss/core createFontStack)
+ * against Arial / Courier New; Liberation Sans / Mono are their
+ * metric-compatible equivalents on Linux.
+ */
+@font-face {
+  font-family: 'IBM Plex Sans Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans');
+  ascent-override: 101.3184%;
+  descent-override: 27.183%;
+  line-gap-override: 0%;
+  size-adjust: 101.1663%;
+}
+@font-face {
+  font-family: 'IBM Plex Mono Fallback';
+  src:
+    local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono'), local('LiberationMono');
+  ascent-override: 102.5167%;
+  descent-override: 27.5045%;
+  line-gap-override: 0%;
+  size-adjust: 99.9837%;
+}
+
+/*
  * Design tokens.
  * Layout concept: a quiet "spec sheet" – a narrow label rail on the left,
  * content on the right, separated by hairlines. Mono type carries metadata.
@@ -14,8 +39,11 @@
   --accent: #1f4fd1;
   --chip: #eef1f8;
 
-  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans:
+    'IBM Plex Sans', 'IBM Plex Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-mono:
+    'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --rail: 200px;
   --gap: 48px;
