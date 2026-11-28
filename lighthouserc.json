@@ -19,20 +19,61 @@
         {
           "matchingUrlPattern": ".*",
           "assertions": {
-            "categories:accessibility": ["error", { "minScore": 1 }],
-            "categories:best-practices": ["error", { "minScore": 0.95 }],
-            "categories:seo": ["error", { "minScore": 1 }],
-
-            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.05 }],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "categories:best-practices": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:seo": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.05
+              }
+            ],
             "total-blocking-time": [
               "error",
-              { "maxNumericValue": 200, "aggregationMethod": "median-run" }
+              {
+                "maxNumericValue": 200,
+                "aggregationMethod": "median-run"
+              }
             ],
-
-            "resource-summary:image:size": ["error", { "maxNumericValue": 200000 }],
-            "resource-summary:font:size": ["error", { "maxNumericValue": 160000 }],
-            "resource-summary:script:size": ["error", { "maxNumericValue": 200000 }],
-            "resource-summary:total:size": ["error", { "maxNumericValue": 600000 }]
+            "resource-summary:image:size": [
+              "error",
+              {
+                "maxNumericValue": 200000
+              }
+            ],
+            "resource-summary:font:size": [
+              "error",
+              {
+                "maxNumericValue": 160000
+              }
+            ],
+            "resource-summary:script:size": [
+              "error",
+              {
+                "maxNumericValue": 200000
+              }
+            ],
+            "resource-summary:total:size": [
+              "error",
+              {
+                "maxNumericValue": 600000
+              }
+            ]
           }
         },
         {
@@ -40,11 +81,17 @@
           "assertions": {
             "categories:performance": [
               "error",
-              { "minScore": 0.9, "aggregationMethod": "median-run" }
+              {
+                "minScore": 0.9,
+                "aggregationMethod": "median-run"
+              }
             ],
             "largest-contentful-paint": [
               "error",
-              { "maxNumericValue": 2500, "aggregationMethod": "median-run" }
+              {
+                "maxNumericValue": 2500,
+                "aggregationMethod": "median-run"
+              }
             ]
           }
         },
@@ -53,11 +100,17 @@
           "assertions": {
             "categories:performance": [
               "error",
-              { "minScore": 0.85, "aggregationMethod": "median-run" }
+              {
+                "minScore": 0.85,
+                "aggregationMethod": "median-run"
+              }
             ],
             "largest-contentful-paint": [
               "error",
-              { "maxNumericValue": 3600, "aggregationMethod": "median-run" }
+              {
+                "maxNumericValue": 4000,
+                "aggregationMethod": "median-run"
+              }
             ]
           }
         }

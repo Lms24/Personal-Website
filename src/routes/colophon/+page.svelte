@@ -34,8 +34,7 @@
         Sentry SvelteKit SDK
       </a>
       runs in the browser and on the server. In the browser, it reports errors and traces every page load
-      and client-side navigation, including the Web Vitals above. A small share of sessions is recorded
-      with Session Replay, and every session that has an error. On the server, it picks up
+      and client-side navigation, including the Web Vitals above. On the server, it picks up
       <a class="link" href="https://svelte.dev/docs/kit/observability">
         SvelteKit's built-in OpenTelemetry spans
       </a>.

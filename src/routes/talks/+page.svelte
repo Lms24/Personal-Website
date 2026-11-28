@@ -3,7 +3,7 @@
   import { PAGES } from '#lib/data/site.ts';
   import { talks } from '#lib/data/talks.ts';
   import stageWide from '#lib/assets/ls-svelte-summit-1-2.jpg?enhanced&w=1600;960';
-  import stageSquare from '#lib/assets/ls-svelte-summit-1-1.jpg?enhanced&w=781;480';
+  import stageSquare from '#lib/assets/ls-svelte-summit-1-1.jpg?enhanced&w=720;480';
 
   const years = talks.map((t) => t.date.slice(0, 4));
   const span = `${years[years.length - 1]} – ${years[0]}`;
@@ -34,7 +34,7 @@
       {/each}
       <source media="(min-width: 761px)" srcset={stageWide.img.src} />
       {#each squareSources as [format, srcset] (format)}
-        <source type="image/{format}" {srcset} sizes="100vw" />
+        <source type="image/{format}" {srcset} sizes="calc(100vw - 40px)" />
       {/each}
       <img
         src={stageSquare.img.src}
