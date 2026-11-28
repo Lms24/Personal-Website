@@ -7,3 +7,12 @@ declare namespace App {
   // interface Error {}
   // interface Platform {}
 }
+
+// @sveltejs/enhanced-img only types plain `?enhanced` imports. We also pass
+// widths (`?enhanced&w=400;200`), which its `*?enhanced` pattern doesn't match.
+declare module '#lib/assets/*' {
+  import type { Picture } from 'vite-imagetools';
+
+  const value: Picture;
+  export default value;
+}

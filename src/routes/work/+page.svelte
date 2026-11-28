@@ -24,6 +24,10 @@
     VUE
   } from '#lib/misc/tags.ts';
   import type { Tag } from '#lib/misc/tags.ts';
+  import Seo from '#lib/components/Seo.svelte';
+  import { PAGES } from '#lib/data/site.ts';
+  import henriLogo from '#lib/assets/henri.png?enhanced&w=224;112';
+  import cliftyLogo from '#lib/assets/clifty-logo.png?enhanced&w=224;112';
 
   const names = (tags: Tag[]) => tags.map((t) => t.name);
 
@@ -46,9 +50,7 @@
   };
 </script>
 
-<svelte:head>
-  <title>Work · Lukas Stracke</title>
-</svelte:head>
+<Seo meta={PAGES.work} />
 
 <div class="page-intro">
   <h1 class="page-title">Work</h1>
@@ -83,7 +85,14 @@
 
   <Section label="Henri" id="henri">
     {#snippet rail()}
-      <div class="tile"><img src="/henri.png" alt="" width="512" height="512" /></div>
+      <div class="tile">
+        <enhanced:img
+          src={henriLogo}
+          alt=""
+          sizes="(max-width: 760px) 56px, 112px"
+          loading="lazy"
+        />
+      </div>
     {/snippet}
     <div class="project">
       <p class="lead">
@@ -109,7 +118,14 @@
 
   <Section label="Clifty" id="clifty">
     {#snippet rail()}
-      <div class="tile full"><img src="/clifty-logo.png" alt="" width="1024" height="1024" /></div>
+      <div class="tile full">
+        <enhanced:img
+          src={cliftyLogo}
+          alt=""
+          sizes="(max-width: 760px) 56px, 112px"
+          loading="lazy"
+        />
+      </div>
     {/snippet}
     <div class="project">
       <p class="lead">A small library for running and testing CLI applications in JavaScript.</p>
@@ -164,12 +180,16 @@
     place-items: center;
     overflow: hidden;
   }
-  .tile img {
+  .tile :global(picture) {
+    display: contents;
+  }
+  /* :global because <enhanced:img> generates the <img> */
+  .tile :global(img) {
     width: 72%;
     height: 72%;
     object-fit: contain;
   }
-  .tile.full img {
+  .tile.full :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;

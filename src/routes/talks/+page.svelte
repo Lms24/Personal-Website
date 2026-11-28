@@ -1,92 +1,20 @@
 <script lang="ts">
-  type Talk = {
-    id: string;
-    title: string;
-    venue: string;
-    kind: 'Conference' | 'Meetup' | 'Lightning talk';
-    date: string;
-    description: string;
-    slides?: string;
-    video?: string;
-    event?: string;
-    post?: string;
-  };
-
-  const talks: Talk[] = [
-    {
-      id: 'tracing-the-slowdown',
-      title: 'Tracing the Slowdown: OpenTelemetry in SvelteKit made easy',
-      venue: 'Svelte Summit',
-      kind: 'Conference',
-      date: '2025-05',
-      description:
-        'The challenges of adding OpenTelemetry tracing to SvelteKit applications, and a proposal to make observability in SvelteKit simpler, presented in front of the Svelte team.',
-      slides: 'https://github.com/Lms24/25-04-tracing-the-slowdown',
-      event: 'https://www.sveltesummit.com/schedule'
-    },
-    {
-      id: 'astro-for-svelte-developers',
-      title: 'Astro for Svelte Developers',
-      venue: 'Svienna',
-      kind: 'Meetup',
-      date: '2024-12',
-      description:
-        'When to pick Astro or SvelteKit for your next project. Unfortunately, the recording was lost.',
-      event: 'https://austria.sveltesociety.dev/meetups/2024-12-Svienna-Svelte-Society-Vienna'
-    },
-    {
-      id: 'mutation-testing',
-      title: 'Mutation Testing: Testing your Tests',
-      venue: 'ViennaJS',
-      kind: 'Meetup',
-      date: '2024-10',
-      description:
-        'What mutation testing is, how to use it in JavaScript, and what I learned using it on the Sentry JS SDK codebase.',
-      slides: 'https://github.com/Lms24/24-10-viennajs-mutation-testing',
-      video: 'https://www.youtube.com/watch?v=Jx57AVzkZJU',
-      post: 'https://blog.sentry.io/mutation-testing-js-sdks/'
-    },
-    {
-      id: 'spotlight-3rd-party-widgets',
-      title: 'Shining a Spotlight on 3rd Party Widgets',
-      venue: 'React Amsterdam',
-      kind: 'Meetup',
-      date: '2024-02',
-      description:
-        "How we used the Shadow DOM API to isolate Spotlight's overlay from the host page.",
-      event: 'https://guild.host/events/react-amsterdam-february-ratkci'
-    },
-    {
-      id: 'sveltekit-sdk',
-      title: 'Building an Application Monitoring SDK for SvelteKit',
-      venue: 'Svienna',
-      kind: 'Meetup',
-      date: '2024-01',
-      description:
-        "How I built Sentry's SvelteKit SDK: the specific challenges, and a lot of detail on how SvelteKit works internally.",
-      slides: 'https://github.com/Lms24/svienna-sveltekit-sdk-bts',
-      video: 'https://www.youtube.com/watch?v=N8Hs-LVL_f8',
-      event: 'https://svienna-sveltekit-sdk-bts.vercel.app/'
-    },
-    {
-      id: 'know-your-components',
-      title: 'Know your Components',
-      venue: 'VueConf US',
-      kind: 'Lightning talk',
-      date: '2022-06',
-      description:
-        'How looking at the lifecycle of Vue components helps find and fix performance issues.',
-      video: 'https://www.vuemastery.com/conferences/vueconf-us-2022/know-your-components/'
-    }
-  ];
+  import Seo from '#lib/components/Seo.svelte';
+  import { PAGES } from '#lib/data/site.ts';
+  import { talks } from '#lib/data/talks.ts';
+  import stageWide from '#lib/assets/ls-svelte-summit-1-2.jpg?enhanced&w=1600;960';
+  import stageSquare from '#lib/assets/ls-svelte-summit-1-1.jpg?enhanced&w=720;480';
 
   const years = talks.map((t) => t.date.slice(0, 4));
   const span = `${years[years.length - 1]} – ${years[0]}`;
+
+  // Art direction: wide crop on desktop, square crop on phones. <enhanced:img>
+  // can't switch crops by media query, so the wide sources are added by hand.
+  const wideSources = Object.entries(stageWide.sources) as [string, string][];
+  const squareSources = Object.entries(stageSquare.sources) as [string, string][];
 </script>
 
-<svelte:head>
-  <title>Talks · Lukas Stracke</title>
-</svelte:head>
+<Seo meta={PAGES.talks} />
 
 <div class="page-intro">
   <h1 class="page-title">Talks</h1>
@@ -96,8 +24,25 @@
   </p>
   <figure>
     <picture>
-      <source media="(min-width: 761px)" srcset="/ls-svelte-summit-1-2.jpg" />
-      <img src="/ls-svelte-summit-1-1.jpg" alt="Lukas Stracke on stage at Svelte Summit 2025" />
+      {#each wideSources as [format, srcset] (format)}
+        <source
+          media="(min-width: 761px)"
+          type="image/{format}"
+          {srcset}
+          sizes="(min-width: 980px) 916px, 100vw"
+        />
+      {/each}
+      <source media="(min-width: 761px)" srcset={stageWide.img.src} />
+      {#each squareSources as [format, srcset] (format)}
+        <source type="image/{format}" {srcset} sizes="calc(100vw - 40px)" />
+      {/each}
+      <img
+        src={stageSquare.img.src}
+        width={stageSquare.img.w}
+        height={stageSquare.img.h}
+        alt="Lukas Stracke on stage at Svelte Summit 2025"
+        fetchpriority="high"
+      />
     </picture>
     <figcaption class="mono">
       Svelte Summit 2025 · Photo by <a class="link" href="https://ermeen.com">Ermeen</a>
@@ -145,6 +90,7 @@
   }
   img {
     width: 100%;
+    height: auto;
     max-height: 380px;
     object-fit: cover;
     object-position: center 60%;

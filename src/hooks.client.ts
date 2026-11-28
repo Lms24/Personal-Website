@@ -5,11 +5,6 @@ Sentry.init({
   tracesSampleRate: 1.0,
   environment: import.meta.env.DEV ? 'development' : 'production',
 
-  // Record 10% of sessions, and every session in which an error happens.
-  replaysSessionSampleRate: 0.1,
-  replaysOnErrorSampleRate: 1.0,
-  integrations: [Sentry.replayIntegration({ maskAllText: false, blockAllMedia: false })],
-
   // Since v11 the SDK collects user info, cookies and HTTP bodies unless told
   // otherwise. Keep the previous behavior of not sending them.
   dataCollection: {
@@ -18,7 +13,5 @@ Sentry.init({
     httpBodies: []
   }
 });
-
-Sentry.metrics.count('page_views', 1);
 
 export const handleError = Sentry.handleErrorWithSentry();

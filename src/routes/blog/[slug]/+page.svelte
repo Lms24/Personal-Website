@@ -1,12 +1,21 @@
 <script lang="ts">
   import type { Component } from 'svelte';
+  import { page } from '$app/state';
+  import Seo from '#lib/components/Seo.svelte';
 
-  let { data }: { data: { title: string; date: string; content: Component } } = $props();
+  let {
+    data
+  }: { data: { title: string; date: string; description?: string; content: Component } } = $props();
 </script>
 
-<svelte:head>
-  <title>{data.title} · Lukas Stracke</title>
-</svelte:head>
+<Seo
+  type="article"
+  meta={{
+    path: page.url.pathname,
+    title: data.title,
+    description: data.description ?? `${data.title}, a post by Lukas Stracke.`
+  }}
+/>
 
 <article>
   <header>

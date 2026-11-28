@@ -2,11 +2,53 @@
   import { resolve } from '$app/paths';
   import Row from '#lib/components/Row.svelte';
   import Section from '#lib/components/Section.svelte';
+  import Seo from '#lib/components/Seo.svelte';
   import SocialLinks from '#lib/components/SocialLinks.svelte';
+  import portrait from '#lib/assets/ls.jpg?enhanced&w=400;200;96';
+  import { PAGES, SITE_URL } from '#lib/data/site.ts';
+  import { talks } from '#lib/data/talks.ts';
+  import { writing } from '#lib/data/writing.ts';
+
+  const recentTalks = talks.slice(0, 3);
+
+  // schema.org Person, so search engines can connect the profiles below.
+  // `<` is escaped so the JSON can't close the script tag.
+  const personJsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Lukas Stracke',
+    url: SITE_URL,
+    image: `${SITE_URL}/og/home.png`,
+    jobTitle: 'Software Engineer',
+    worksFor: { '@type': 'Organization', name: 'Sentry', url: 'https://sentry.io' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Graz University of Technology' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Vienna', addressCountry: 'AT' },
+    knowsAbout: ['SDK development', 'Observability', 'Software testing', 'JavaScript', 'Svelte'],
+    sameAs: [
+      'https://github.com/Lms24',
+      'https://bsky.app/profile/stracke.tech',
+      'https://www.linkedin.com/in/lukas-stracke/'
+    ]
+  }).replace(/</g, '\\u003c');
+  // Split closing tag so it doesn't end this <script> block
+  const personJsonLdTag = `<script type="application/ld+json">${personJsonLd}</` + 'script>';
 </script>
 
+<Seo meta={PAGES.home} type="profile" />
+
+<svelte:head>
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- static, escaped JSON -->
+  {@html personJsonLdTag}
+</svelte:head>
+
 <div class="hero">
-  <img class="photo" src="/ls.jpg" alt="Portrait of Lukas Stracke" width="200" height="200" />
+  <enhanced:img
+    class="photo"
+    src={portrait}
+    alt="Portrait of Lukas Stracke"
+    sizes="(max-width: 760px) 96px, 200px"
+    fetchpriority="high"
+  />
   <div class="intro">
     <h1>Lukas Stracke</h1>
     <p class="bio">
@@ -88,64 +130,21 @@
 </Section>
 
 <Section label="Recent talks">
-  <Row
-    title="Tracing the Slowdown: OpenTelemetry in SvelteKit"
-    meta="Svelte Summit"
-    aside="2025-05"
-    href={resolve('/talks#tracing-the-slowdown')}
-  />
-  <Row
-    title="Astro for Svelte Developers"
-    meta="Svienna"
-    aside="2024-12"
-    href={resolve('/talks#astro-for-svelte-developers')}
-  />
-  <Row
-    title="Mutation Testing: Testing your Tests"
-    meta="ViennaJS"
-    aside="2024-10"
-    href={resolve('/talks#mutation-testing')}
-  />
+  {#each recentTalks as talk (talk.id)}
+    <Row
+      title={talk.title}
+      meta={talk.venue}
+      aside={talk.date}
+      href={resolve('/talks') + '#' + talk.id}
+    />
+  {/each}
   <p class="more mono"><a href={resolve('/talks')}>All talks →</a></p>
 </Section>
 
 <Section label="Writing">
-  <Row
-    title="Naming is hard, semantics are hard(er): Inside Sentry Conventions"
-    aside="2026-11"
-    href="https://blog.sentry.io/sentry-conventions/"
-  />
-  <Row
-    title="Improving browser tracing step by step"
-    aside="2025-10"
-    href="https://blog.sentry.io/improving-browser-tracing-step-by-step/"
-  />
-  <Row
-    title="SvelteKit observability just got 10x better"
-    aside="2025-09"
-    href="https://blog.sentry.io/sveltekit-observability-just-got-10x-better/"
-  />
-  <Row
-    title="Mutation-testing our JavaScript SDKs"
-    aside="2024-08"
-    href="https://blog.sentry.io/mutation-testing-js-sdks/"
-  />
-  <Row
-    title="Sentry for SvelteKit"
-    aside="2023-05"
-    href="https://blog.sentry.io/sentry-for-sveltekit/"
-  />
-  <Row
-    title="Compiling Angular Libraries Properly in a Multi-Framework SDK Monorepo"
-    aside="2022-07"
-    href="https://blog.sentry.io/compiling-angular-libraries-multi-framework-sdk-monorepo/"
-  />
-  <Row
-    title="Checked Coverage for Test Suite Reduction – Is It Worth the Effort?"
-    meta="Paper · AST '22 · Best Paper Award"
-    aside="2022"
-    href="https://dl.acm.org/doi/abs/10.1145/3524481.3527216"
-  />
+  {#each writing as post (post.href)}
+    <Row title={post.title} meta={post.meta} aside={post.date} href={post.href} />
+  {/each}
   <p class="more mono">
     <a href="https://blog.sentry.io/authors/lukas-stracke/" target="_blank" rel="noopener">
       All posts on the Sentry Blog ↗
@@ -169,6 +168,7 @@
   }
   .photo {
     width: 100%;
+    height: auto;
     max-width: var(--rail);
     aspect-ratio: 1;
     object-fit: cover;
