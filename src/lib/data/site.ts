@@ -31,7 +31,7 @@ export const PAGES = {
     path: '/work',
     title: 'Work',
     description:
-      "Things I've built or maintain: Sentry's JavaScript SDKs, Henri, Clifty and the Java Test Suite Reduction framework.",
+      "Things I've built or maintain: Sentry's JavaScript SDKs, Hausnummer, Henri, Clifty and the Java Test Suite Reduction framework.",
     og: 'work'
   },
   talks: {

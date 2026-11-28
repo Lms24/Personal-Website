@@ -3,6 +3,7 @@
   import SentryLogo from '#lib/components/sentry.svelte';
   import {
     ANGULAR,
+    CLOUDFLARE_WORKERS,
     FIREBASE,
     GRADLE,
     HAMCREST,
@@ -18,6 +19,7 @@
     PLAYWRIGHT,
     PWA,
     SVELTE,
+    SVELTEKIT,
     TAILWIND,
     TYPESCRIPT,
     VITEST,
@@ -44,6 +46,7 @@
       NX,
       LERNA
     ]),
+    hausnummer: names([SVELTEKIT, TYPESCRIPT, VITEST, CLOUDFLARE_WORKERS]),
     henri: names([ANGULAR, TYPESCRIPT, PWA, FIREBASE, NODEJS, MATERIAL, TAILWIND]),
     clifty: names([TYPESCRIPT, VITEST]),
     jsr: names([JAVA, JUNIT, HAMCREST, PIT, GRADLE])
@@ -79,6 +82,38 @@
           GitHub ↗
         </a>
         <a href="https://sentry.io/welcome/" target="_blank" rel="noopener">sentry.io ↗</a>
+      </div>
+    </div>
+  </Section>
+
+  <Section label="Hausnummer" id="hausnummer">
+    {#snippet rail()}
+      <div class="tile hausnummer">
+        <!-- The site's own house logo -->
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 15 16 5l12 10v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#2f6f5e" />
+          <path d="M12 28v-7a4 4 0 0 1 8 0v7" fill="#fff" />
+        </svg>
+      </div>
+    {/snippet}
+    <div class="project">
+      <p class="lead">
+        A private home loan calculator for buying a home in and around Vienna, based on Austrian
+        lending rules.
+      </p>
+      <p>
+        Enter your household's income and savings, and it shows what the rules allow: the maximum
+        purchase price, loan and monthly payment, for any loan term and rate type. The name comes
+        from the Austrian „Gib mir a Hausnummer“, roughly “give me a ballpark figure”. Everything
+        runs in the browser: there's no backend and no analytics, and a strict Content Security
+        Policy blocks requests to third parties. The app is in German.
+      </p>
+      <ul class="tags">
+        {#each stacks.hausnummer as tag (tag)}<li>{tag}</li>{/each}
+      </ul>
+      <div class="links mono">
+        <a href="https://hausnummer.at" target="_blank" rel="noopener">hausnummer.at ↗</a>
+        <a href="https://github.com/Lms24/hausnummer" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </Section>
@@ -199,6 +234,10 @@
   }
   .tile.sentry :global(svg) {
     width: 50%;
+  }
+  .tile.hausnummer svg {
+    width: 56%;
+    height: 56%;
   }
   .tile.mark {
     font-size: 26px;
