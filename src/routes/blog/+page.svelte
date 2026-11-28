@@ -2,6 +2,7 @@
   import { resolve } from '$app/paths';
   import Row from '#lib/components/Row.svelte';
   import Section from '#lib/components/Section.svelte';
+  import Seo from '#lib/components/Seo.svelte';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
@@ -9,9 +10,7 @@
   const fmt = (d: Date) => d.toISOString().slice(0, 10);
 </script>
 
-<svelte:head>
-  <title>Blog · Lukas Stracke</title>
-</svelte:head>
+<Seo meta={{ path: '/blog', title: 'Blog', description: 'Posts by Lukas Stracke.' }} />
 
 <div class="page-intro">
   <h1 class="page-title">Blog</h1>

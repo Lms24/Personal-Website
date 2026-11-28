@@ -1,6 +1,6 @@
 <!--
-  Behaviour lives in the inline script in app.html (works without client-side
-  Svelte). This component is only markup + styling. Which icon shows is pure
+  Behaviour lives in the inline script in app.html (it must run before
+  hydration to avoid a flash of the wrong theme). This component is only markup + styling. Which icon shows is pure
   CSS: the moon offers dark mode, the sun offers light mode.
 -->
 <button type="button" class="toggle" data-theme-toggle aria-label="Toggle dark theme">

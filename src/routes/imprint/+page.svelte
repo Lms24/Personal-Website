@@ -1,10 +1,10 @@
 <script lang="ts">
   import Section from '#lib/components/Section.svelte';
+  import Seo from '#lib/components/Seo.svelte';
+  import { PAGES } from '#lib/data/site.ts';
 </script>
 
-<svelte:head>
-  <title>Imprint · Lukas Stracke</title>
-</svelte:head>
+<Seo meta={PAGES.imprint} />
 
 <div class="page-intro"><h1 class="page-title">Imprint</h1></div>
 

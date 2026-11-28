@@ -4,7 +4,10 @@
 
 <footer class="mono">
   <span>© Lukas Stracke, {new Date().getFullYear()}</span>
-  <a href={resolve('/imprint')}>Imprint</a>
+  <nav aria-label="Site">
+    <a href={resolve('/colophon')}>Colophon</a>
+    <a href={resolve('/imprint')}>Imprint</a>
+  </nav>
 </footer>
 
 <style>
@@ -17,6 +20,10 @@
     border-top: 1px solid var(--line);
     font-size: 12px;
     color: var(--muted);
+  }
+  nav {
+    display: flex;
+    gap: 20px;
   }
   a {
     transition: color 150ms ease;

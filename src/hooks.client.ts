@@ -19,6 +19,4 @@ Sentry.init({
   }
 });
 
-Sentry.metrics.count('page_views', 1);
-
 export const handleError = Sentry.handleErrorWithSentry();
