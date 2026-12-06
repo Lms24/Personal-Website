@@ -139,7 +139,7 @@
   </dl>
   {#if landing}
     <p class="note">
-      Measured for your first page load in this tab, <span class="mono">{landing}</span>. 
+      Measured for your first page load in this tab, <span class="mono">{landing}</span>.
     </p>
   {/if}
 </div>

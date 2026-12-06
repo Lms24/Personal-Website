@@ -31,16 +31,7 @@
   const names = (tags: Tag[]) => tags.map((t) => t.name);
 
   const stacks = {
-    sentry: names([
-      TYPESCRIPT,
-      JAVASCRIPT,
-      NODEJS,
-      ANGULAR,
-      SVELTE,
-      VUE,
-      VITEST,
-      PLAYWRIGHT,
-    ]),
+    sentry: names([TYPESCRIPT, JAVASCRIPT, NODEJS, ANGULAR, SVELTE, VUE, VITEST, PLAYWRIGHT]),
     hausnummer: names([SVELTEKIT, TYPESCRIPT, VITEST, CLOUDFLARE_WORKERS]),
     henri: names([ANGULAR, TYPESCRIPT, PWA, FIREBASE, NODEJS, MATERIAL, TAILWIND]),
     clifty: names([TYPESCRIPT, VITEST]),
@@ -61,15 +52,17 @@
       <div class="tile sentry"><SentryLogo /></div>
     {/snippet}
     <div class="project">
-      <p class="lead">
-        The SDKs that connect JavaScript applications to Sentry.
-      </p>
+      <p class="lead">The SDKs that connect JavaScript applications to Sentry.</p>
       <p>
-        Every Sentry user starts by adding an SDK to their app. Together with my team, I maintain the
-        25+ JavaScript SDKs that cover the popular frontend, backend and meta frameworks. 
-        In my years, I've touched every part of this code base but our Angular, Svelte and browser SDKs will
-        always have a special place in my heart.
-        Currently downloaded more than <a class="link" href="https://npmtrends.com/@sentry/core">100M times</a> per week.
+        Every Sentry user starts by adding an SDK to their app. Together with my team, I maintain
+        the 25+ JavaScript SDKs that cover the popular frontend, backend and meta frameworks. In my
+        years, I've touched every part of this code base but our Angular, Svelte and browser SDKs
+        will always have a special place in my heart. Currently downloaded more than <a
+          class="link"
+          href="https://npmtrends.com/@sentry/core"
+        >
+          100M times
+        </a> per week.
       </p>
       <ul class="tags">
         {#each stacks.sentry as tag (tag)}<li>{tag}</li>{/each}
@@ -95,18 +88,13 @@
       </div>
     {/snippet}
     <div class="project">
-      <p class="lead">
-        An app for EMTs and paramedics to track shift and call statistics.
-      </p>
+      <p class="lead">An app for EMTs and paramedics to track shift and call statistics.</p>
       <p>
-        Henri users track their shifts and calls and get statistics about the nature of their work. Henri was started by <a
-          class="link"
-          href="https://markusdeutsch.at"
-        >
-          Markus Deutsch
-        </a>, who builds the Android app. I joined to build a platform-independent progressive web
-        app on Angular and Firebase.
-        I've been using this app myself for 5+ years to track my ambulance service shifts.
+        Henri users track their shifts and calls and get statistics about the nature of their work.
+        Henri was started by <a class="link" href="https://markusdeutsch.at"> Markus Deutsch </a>,
+        who builds the Android app. I joined to build a platform-independent progressive web app on
+        Angular and Firebase. I've been using this app myself for 5+ years to track my ambulance
+        service shifts.
       </p>
       <ul class="tags">
         {#each stacks.henri as tag (tag)}<li>{tag}</li>{/each}
@@ -128,15 +116,14 @@
       </div>
     {/snippet}
     <div class="project">
-      <p class="lead">
-        Get a "Hausnummer" for loan and mortgage margins in Austria.
-      </p>
+      <p class="lead">Get a "Hausnummer" for loan and mortgage margins in Austria.</p>
       <p>
-        Hausmunner (roughly "ballpark figure” in english) tells you all about the loan conditions when buying a house in Austria: the maximum
-        purchase price, loan and monthly payment, for any loan term and rate type. All based on your income 
-        and savings. I built this app after getting frustrated from intransparent listings and incorrect online calculators.
-        Once I learnt that <a class="link" href="https://hausnummer.at">hausnummer.at</a> was up for grabs,
-        I had to publish it.
+        Hausmunner (roughly "ballpark figure” in english) tells you all about the loan conditions
+        when buying a house in Austria: the maximum purchase price, loan and monthly payment, for
+        any loan term and rate type. All based on your income and savings. I built this app after
+        getting frustrated from intransparent listings and incorrect online calculators. Once I
+        learnt that <a class="link" href="https://hausnummer.at">hausnummer.at</a> was up for grabs, I
+        had to publish it.
       </p>
       <ul class="tags">
         {#each stacks.hausnummer as tag (tag)}<li>{tag}</li>{/each}
@@ -180,15 +167,13 @@
       <div class="tile mark mono" aria-hidden="true">jsr</div>
     {/snippet}
     <div class="project">
-      <p class="lead">
-        The Java Test Suite Reduction framework.
-      </p>
+      <p class="lead">The Java Test Suite Reduction framework.</p>
       <p>
         I built JSR for my Master's thesis, which compared test suite reduction across coverage
-        metrics and reduction algorithms. JSR  finds redundant and obsolete test cases in Java test
-        suites. It's open source, and several TU Graz students have since
-        extended it with new features and algorithms in their own theses.
-        It also helped me land my first full time job, so there's that :)
+        metrics and reduction algorithms. JSR finds redundant and obsolete test cases in Java test
+        suites. It's open source, and several TU Graz students have since extended it with new
+        features and algorithms in their own theses. It also helped me land my first full time job,
+        so there's that :)
       </p>
       <ul class="tags">
         {#each stacks.jsr as tag (tag)}<li>{tag}</li>{/each}

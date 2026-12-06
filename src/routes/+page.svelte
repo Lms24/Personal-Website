@@ -52,9 +52,9 @@
   <div class="intro">
     <h1>Lukas Stracke</h1>
     <p class="bio">
-      I'm a Software engineer at <a class="link" href="https://sentry.io/welcome/">Sentry</a>, 
-      working on SDKs. I enjoy building tools for developers and spend most of
-      my time on SDK and library development, observability, and testing.
+      I'm a Software engineer at <a class="link" href="https://sentry.io/welcome/">Sentry</a>,
+      working on SDKs. I enjoy building tools for developers and spend most of my time on SDK and
+      library development, observability, and testing.
     </p>
     <dl>
       <dt class="label">Currently</dt>
@@ -80,10 +80,11 @@
   >
     <ul>
       <li>
-        Working on <a class="link" href="https://sentry.io/platforms/">
-          Sentry's SDKs
-        </a>, with special focus on frontend observability. 
-        Maintainer of <a class="link" href="https://github.com/getsentry/sentry-javascript/">Sentry JavaScript SDKs.</a>
+        Working on <a class="link" href="https://sentry.io/platforms/"> Sentry's SDKs </a>, with
+        special focus on frontend observability. Maintainer of
+        <a class="link" href="https://github.com/getsentry/sentry-javascript/">
+          Sentry JavaScript SDKs.
+        </a>
       </li>
       <li>Driving projects across SDKs of various languages.</li>
       <li>Working with the OSS community and framework authors.</li>
@@ -154,8 +155,8 @@
 
 <Section label="Outside work">
   <p class="plain">
-    Music and guitars, aviation and flight simming, cooking, woodworking, ambulance
-    service, data and politics. I'm a dog person.
+    Music and guitars, aviation and flight simming, cooking, woodworking, ambulance service, data
+    and politics. I'm a dog person.
   </p>
 </Section>
 

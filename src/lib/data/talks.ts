@@ -22,7 +22,7 @@ export const talks: Talk[] = [
     kind: 'Conference',
     date: '2025-05',
     description:
-      'The challenges of adding OpenTelemetry tracing to SvelteKit applications, and a proposal to make observability in SvelteKit simpler, presented in front of the Svelte team. I\'m proud to say my talk was convincing enough for the Svelte team to add native OTel support to SvelteKit.',
+      "The challenges of adding OpenTelemetry tracing to SvelteKit applications, and a proposal to make observability in SvelteKit simpler, presented in front of the Svelte team. I'm proud to say my talk was convincing enough for the Svelte team to add native OTel support to SvelteKit.",
     slides: 'https://github.com/Lms24/25-04-tracing-the-slowdown',
     event: 'https://sveltesummit.com/2025/spring',
     video: 'https://www.youtube.com/watch?v=hFVmFAyB_YA',
