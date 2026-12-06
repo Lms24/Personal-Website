@@ -34,12 +34,13 @@
         Sentry SvelteKit SDK
       </a>
       runs in the browser and on the server. In the browser, it reports errors and traces every page load
-      and client-side navigation, including the Web Vitals above. On the server, it picks up
+      and client-side navigation, including the Web Vitals above. 
+      </p>
+      <p>
+      On the server, it picks up
       <a class="link" href="https://svelte.dev/docs/kit/observability">
-        SvelteKit's built-in OpenTelemetry spans
-      </a>.
-    </p>
-    <p>
+        SvelteKit's built-in OpenTelemetry spans.
+      </a>. Something I <a class="link" href="https://svelte.dev/blog/sveltekit-integrated-observability#Acknowledgements">may have helped</a> get into SvelteKit a while ago.
       I pitched simpler observability for SvelteKit to the Svelte team in
       <a class="link" href={resolve('/talks#tracing-the-slowdown')}> my Svelte Summit talk </a>, and
       wrote about how it turned out in
@@ -49,8 +50,7 @@
     </p>
     <p>
       The SDK doesn't set cookies, and it's configured not to collect user info, cookies or request
-      bodies. Fonts are self-hosted, so loading the site doesn't contact Google or any other third
-      party apart from Sentry.
+      bodies.
     </p>
   </div>
 </Section>

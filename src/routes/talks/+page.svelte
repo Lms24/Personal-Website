@@ -5,9 +5,6 @@
   import stageWide from '#lib/assets/ls-svelte-summit-1-2.jpg?enhanced&w=1600;960';
   import stageSquare from '#lib/assets/ls-svelte-summit-1-1.jpg?enhanced&w=720;480';
 
-  const years = talks.map((t) => t.date.slice(0, 4));
-  const span = `${years[years.length - 1]} – ${years[0]}`;
-
   // Art direction: wide crop on desktop, square crop on phones. <enhanced:img>
   // can't switch crops by media query, so the wide sources are added by hand.
   const wideSources = Object.entries(stageWide.sources) as [string, string][];
@@ -51,7 +48,7 @@
 </div>
 
 <div class="list-head label">
-  <span>{talks.length} talks</span><span>{span}</span>
+  <span>{talks.length} talks</span>
 </div>
 
 <ol class="talks">

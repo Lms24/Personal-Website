@@ -139,8 +139,7 @@
   </dl>
   {#if landing}
     <p class="note">
-      Measured for your first page load in this tab, <span class="mono">{landing}</span>. Later
-      pages load client-side and don't have their own paint timings.
+      Measured for your first page load in this tab, <span class="mono">{landing}</span>. 
     </p>
   {/if}
 </div>

@@ -9,12 +9,9 @@
     HAMCREST,
     JAVA,
     JAVASCRIPT,
-    JEST,
     JUNIT,
-    LERNA,
     MATERIAL,
     NODEJS,
-    NX,
     PIT,
     PLAYWRIGHT,
     PWA,
@@ -41,10 +38,8 @@
       ANGULAR,
       SVELTE,
       VUE,
-      JEST,
+      VITEST,
       PLAYWRIGHT,
-      NX,
-      LERNA
     ]),
     hausnummer: names([SVELTEKIT, TYPESCRIPT, VITEST, CLOUDFLARE_WORKERS]),
     henri: names([ANGULAR, TYPESCRIPT, PWA, FIREBASE, NODEJS, MATERIAL, TAILWIND]),
@@ -57,7 +52,7 @@
 
 <div class="page-intro">
   <h1 class="page-title">Work</h1>
-  <p class="page-lede">Things I've built or maintain, at work and on the side.</p>
+  <p class="page-lede">Things I've built, at work or on the side.</p>
 </div>
 
 <div class="work">
@@ -67,12 +62,14 @@
     {/snippet}
     <div class="project">
       <p class="lead">
-        The SDKs that connect JavaScript applications to Sentry's error and performance monitoring.
+        The SDKs that connect JavaScript applications to Sentry.
       </p>
       <p>
-        Every Sentry user starts by adding an SDK to their app. Together with my team I maintain the
-        15 JavaScript SDKs that cover the popular frontend and backend frameworks, and I own the
-        Angular and Svelte SDKs.
+        Every Sentry user starts by adding an SDK to their app. Together with my team, I maintain the
+        25+ JavaScript SDKs that cover the popular frontend, backend and meta frameworks. 
+        In my years, I've touched every part of this code base but our Angular, Svelte and browser SDKs will
+        always have a special place in my heart.
+        Currently downloaded more than <a class="link" href="https://npmtrends.com/@sentry/core">100M times</a> per week.
       </p>
       <ul class="tags">
         {#each stacks.sentry as tag (tag)}<li>{tag}</li>{/each}
@@ -82,38 +79,6 @@
           GitHub ↗
         </a>
         <a href="https://sentry.io/welcome/" target="_blank" rel="noopener">sentry.io ↗</a>
-      </div>
-    </div>
-  </Section>
-
-  <Section label="Hausnummer" id="hausnummer">
-    {#snippet rail()}
-      <div class="tile hausnummer">
-        <!-- The site's own house logo -->
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M4 15 16 5l12 10v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#2f6f5e" />
-          <path d="M12 28v-7a4 4 0 0 1 8 0v7" fill="#fff" />
-        </svg>
-      </div>
-    {/snippet}
-    <div class="project">
-      <p class="lead">
-        A private home loan calculator for buying a home in and around Vienna, based on Austrian
-        lending rules.
-      </p>
-      <p>
-        Enter your household's income and savings, and it shows what the rules allow: the maximum
-        purchase price, loan and monthly payment, for any loan term and rate type. The name comes
-        from the Austrian „Gib mir a Hausnummer“, roughly “give me a ballpark figure”. Everything
-        runs in the browser: there's no backend and no analytics, and a strict Content Security
-        Policy blocks requests to third parties. The app is in German.
-      </p>
-      <ul class="tags">
-        {#each stacks.hausnummer as tag (tag)}<li>{tag}</li>{/each}
-      </ul>
-      <div class="links mono">
-        <a href="https://hausnummer.at" target="_blank" rel="noopener">hausnummer.at ↗</a>
-        <a href="https://github.com/Lms24/hausnummer" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </Section>
@@ -131,22 +96,54 @@
     {/snippet}
     <div class="project">
       <p class="lead">
-        An app for professional and volunteer EMTs and paramedics to track their shifts and calls.
+        An app for EMTs and paramedics to track shift and call statistics.
       </p>
       <p>
-        From that log, users get statistics about the nature of their work. Henri was started by <a
+        Henri users track their shifts and calls and get statistics about the nature of their work. Henri was started by <a
           class="link"
           href="https://markusdeutsch.at"
         >
           Markus Deutsch
         </a>, who builds the Android app. I joined to build a platform-independent progressive web
         app on Angular and Firebase.
+        I've been using this app myself for 5+ years to track my ambulance service shifts.
       </p>
       <ul class="tags">
         {#each stacks.henri as tag (tag)}<li>{tag}</li>{/each}
       </ul>
       <div class="links mono">
         <a href="https://henri.live" target="_blank" rel="noopener">henri.live ↗</a>
+      </div>
+    </div>
+  </Section>
+
+  <Section label="Hausnummer" id="hausnummer">
+    {#snippet rail()}
+      <div class="tile hausnummer">
+        <!-- The site's own house logo -->
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 15 16 5l12 10v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#2f6f5e" />
+          <path d="M12 28v-7a4 4 0 0 1 8 0v7" fill="#fff" />
+        </svg>
+      </div>
+    {/snippet}
+    <div class="project">
+      <p class="lead">
+        Get a "Hausnummer" for loan and mortgage margins in Austria.
+      </p>
+      <p>
+        Hausmunner (roughly "ballpark figure” in english) tells you all about the loan conditions when buying a house in Austria: the maximum
+        purchase price, loan and monthly payment, for any loan term and rate type. All based on your income 
+        and savings. I built this app after getting frustrated from intransparent listings and incorrect online calculators.
+        Once I learnt that <a class="link" href="https://hausnummer.at">hausnummer.at</a> was up for grabs,
+        I had to publish it.
+      </p>
+      <ul class="tags">
+        {#each stacks.hausnummer as tag (tag)}<li>{tag}</li>{/each}
+      </ul>
+      <div class="links mono">
+        <a href="https://hausnummer.at" target="_blank" rel="noopener">hausnummer.at ↗</a>
+        <a href="https://github.com/Lms24/hausnummer" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </Section>
@@ -163,7 +160,7 @@
       </div>
     {/snippet}
     <div class="project">
-      <p class="lead">A small library for running and testing CLI applications in JavaScript.</p>
+      <p class="lead">A small library for e2e-testing CLI applications in JavaScript.</p>
       <p>
         I wrote Clifty while looking for a good way to end-to-end test a CLI that asks for user
         input. The existing options didn't convince me, so I published my own.
@@ -184,13 +181,14 @@
     {/snippet}
     <div class="project">
       <p class="lead">
-        The Java Test Suite Reduction framework finds redundant and obsolete test cases in Java test
-        suites.
+        The Java Test Suite Reduction framework.
       </p>
       <p>
         I built JSR for my Master's thesis, which compared test suite reduction across coverage
-        metrics and reduction algorithms. It's open source, and several TU Graz students have since
+        metrics and reduction algorithms. JSR  finds redundant and obsolete test cases in Java test
+        suites. It's open source, and several TU Graz students have since
         extended it with new features and algorithms in their own theses.
+        It also helped me land my first full time job, so there's that :)
       </p>
       <ul class="tags">
         {#each stacks.jsr as tag (tag)}<li>{tag}</li>{/each}

@@ -12,7 +12,7 @@
 </script>
 
 <header>
-  <a class="id mono" href={resolve('/')}>lukas stracke</a>
+  <a class="id mono" href={resolve('/')}>Lukas Stracke</a>
   <div class="right">
     <nav aria-label="Main">
       <ul>
