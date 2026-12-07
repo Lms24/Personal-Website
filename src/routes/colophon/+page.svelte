@@ -47,8 +47,8 @@
       >
         may have helped
       </a>
-      get into SvelteKit a while ago. I pitched simpler observability for SvelteKit to the Svelte
-      team in
+      get into SvelteKit a while ago. I pitched simpler observability for SvelteKit to the Svelte team
+      in
       <a class="link" href={resolve('/talks#tracing-the-slowdown')}> my Svelte Summit talk </a>, and
       wrote about how it turned out in
       <a class="link" href="https://blog.sentry.io/sveltekit-observability-just-got-10x-better/">
