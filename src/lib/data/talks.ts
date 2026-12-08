@@ -22,9 +22,11 @@ export const talks: Talk[] = [
     kind: 'Conference',
     date: '2025-05',
     description:
-      'The challenges of adding OpenTelemetry tracing to SvelteKit applications, and a proposal to make observability in SvelteKit simpler, presented in front of the Svelte team.',
+      "The challenges of adding OpenTelemetry tracing to SvelteKit applications, and a proposal to make observability in SvelteKit simpler, presented in front of the Svelte team. I'm proud to say my talk was convincing enough for the Svelte team to add native OTel support to SvelteKit.",
     slides: 'https://github.com/Lms24/25-04-tracing-the-slowdown',
-    event: 'https://www.sveltesummit.com/schedule'
+    event: 'https://sveltesummit.com/2025/spring',
+    video: 'https://www.youtube.com/watch?v=hFVmFAyB_YA',
+    post: 'https://svelte.dev/blog/sveltekit-integrated-observability#Acknowledgements'
   },
   {
     id: 'astro-for-svelte-developers',
@@ -33,7 +35,7 @@ export const talks: Talk[] = [
     kind: 'Meetup',
     date: '2024-12',
     description:
-      'When to pick Astro or SvelteKit for your next project. Unfortunately, the recording was lost.',
+      'When to pick Astro or SvelteKit for your next project. And, which bakery makes the best croissant in Vienna. Unfortunately, the recording was lost.',
     event: 'https://austria.sveltesociety.dev/meetups/2024-12-Svienna-Svelte-Society-Vienna'
   },
   {

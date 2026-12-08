@@ -15,6 +15,7 @@ export const RUST: Tag = { name: 'Rust', color: 'bg-orange-500' };
 export const ANGULAR: Tag = { name: 'Angular', color: 'bg-red-400' };
 export const SVELTE: Tag = { name: 'Svelte', color: 'bg-orange-600' };
 export const VUE: Tag = { name: 'Vue', color: 'bg-green-300' };
+export const SVELTEKIT: Tag = { name: 'SvelteKit', color: 'bg-orange-500' };
 export const REACT: Tag = { name: 'React', color: 'bg-sky-400' };
 export const JSF: Tag = { name: 'JSF', color: 'bg-red-300' };
 
@@ -46,6 +47,7 @@ export const PWA: Tag = { name: 'PWA', color: 'bg-orange-200' };
 export const MATERIAL: Tag = { name: 'Material Design', color: 'bg-gray-200' };
 
 /* SaaS/BaaS/Database */
+export const CLOUDFLARE_WORKERS: Tag = { name: 'Cloudflare Workers', color: 'bg-orange-300' };
 export const FIREBASE: Tag = { name: 'Firebase', color: 'bg-yellow-400' };
 export const MSSQL: Tag = { name: 'MSSQL', color: 'bg-yellow-400' };
 
